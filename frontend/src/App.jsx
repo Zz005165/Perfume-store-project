@@ -1,34 +1,28 @@
-import { useEffect, useState } from 'react'
-import './App.css'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import ProductList from './pages/ProductList';
+import ProductDetail from './pages/ProductDetail';
+import ProductForm from './pages/ProductForm';
+import './App.css';
 
 function App() {
-  const [products, setProducts] = useState([])
-  const [error, setError] = useState(null)
-
-  useEffect(() => {
-    fetch('http://localhost:3001/api/products')
-      .then(res => res.json())
-      .then(data => setProducts(data))
-      .catch(err => setError("Cannot connect to backend. Is Rails running on port 3001?"))
-  }, [])
-
   return (
-    <div style={{ padding: '20px', fontFamily: 'Arial' }}>
-      <h1>Perfume Store</h1>
-      
-      {error && <p style={{ color: 'red' }}>{error}</p >}
+    <BrowserRouter>
+      <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px', fontFamily: 'Arial' }}>
+        <header style={{ borderBottom: '2px solid #eee', paddingBottom: '10px', marginBottom: '20px' }}>
+          <h1>Perfume Store Dashboard</h1>
+        </header>
 
-      <h2>Products List</h2>
-      <ul>
-        {products.map(product => (
-          <li key={product.id} style={{ marginBottom: '10px' }}>
-            <strong>{product.name}</strong> - ${product.price} 
-            (Category ID: {product.category_id})
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
+        <main>
+          <Routes>
+            <Route path="/" element={<ProductList />} />
+            <Route path="/products/:id" element={<ProductDetail />} />
+            <Route path="/products/new" element={<ProductForm />} />
+            <Route path="/products/:id/edit" element={<ProductForm />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
