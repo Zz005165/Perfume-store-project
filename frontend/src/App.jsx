@@ -6,7 +6,7 @@ function App() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    fetch('http://localhost:3001/api/v1/products')
+    fetch('http://localhost:3001/api/products')
       .then(res => res.json())
       .then(data => setProducts(data))
       .catch(err => setError("Cannot connect to backend. Is Rails running on port 3001?"))
